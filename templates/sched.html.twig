@@ -52,7 +52,7 @@
 
             let id = e.target.id; // Extract info from data-* attributes
             let modal = $('#infoModal');
-            let url = '{{ env_uri }}/info/' + id;
+            let url = '{{ path('info') }}/' + encodeURIComponent(id);
 
             $.ajax({
                 type: "GET",

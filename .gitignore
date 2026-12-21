@@ -1,28 +1,20 @@
-node_modules
-vendor
-var
-dist
-config
-.idea
-*.zip
-src/Model
-public/fonts/
-/tests/testfiles/
-sql
-npm-debug.log
-
-###> phpunit/phpunit ###
-/phpunit.xml
-###< phpunit/phpunit ###
-bin
-.env.*
-
 ###> symfony/framework-bundle ###
 /.env.local
-/.env.local.php
 /.env.*.local
 /config/secrets/prod/prod.decrypt.private.php
 /public/bundles/
 /var/
 /vendor/
 ###< symfony/framework-bundle ###
+
+###> phpunit/phpunit ###
+/phpunit.xml
+.phpunit.result.cache
+###< phpunit/phpunit ###
+
+/.idea/
+/node_modules/
+/sql/
+*.zip
+*.bak
+.DS_Store

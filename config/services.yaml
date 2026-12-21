@@ -1,0 +1,40 @@
+# This file is the entry point to configure your own services.
+parameters:
+    # Defaults for the environment variables below; override them in the local env file
+    env(DEFAULT_URI): 'http://localhost'
+    env(APP_VERSION): '2026.12.21.00'
+    env(APP_BANNER): ''
+    env(SECTION_NAME): 'Section 1'
+    env(SECTION_TITLE): 'Referee Scheduler'
+    env(SECTION_HEADER): 'Section 1 Event Schedule'
+    env(ASSIGNOR_NAME): 'Jody Kinsey'
+    env(ASSIGNOR_ROLE): 'Section 1 Referee Assignor'
+    env(ASSIGNOR_EMAIL): 'jodykinsey23@gmail.com'
+    env(ISSUE_TRACKER_URL): 'https://github.com/rrone/refsched/issues?q=is%%3Aissue+project%%3Arrone%%2Frefsched%%2F1'
+
+    app.version: '%env(APP_VERSION)%'
+    app.banner: '%env(APP_BANNER)%'
+    app.section.name: '%env(SECTION_NAME)%'
+    app.section.title: '%env(SECTION_TITLE)%'
+    app.section.header: '%env(SECTION_HEADER)%'
+    app.assignor.name: '%env(ASSIGNOR_NAME)%'
+    app.assignor.role: '%env(ASSIGNOR_ROLE)%'
+    app.assignor.email: '%env(ASSIGNOR_EMAIL)%'
+    app.issue_tracker: '%env(ISSUE_TRACKER_URL)%'
+    app.upload_dir: '%kernel.project_dir%/var/uploads'
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    App\:
+        resource: '../src/'
+        exclude:
+            - '../src/Kernel.php'
+
+    App\Controller\:
+        resource: '../src/Controller/'
+        tags: ['controller.service_arguments']
+
+    TheIconic\NameParser\Parser: ~

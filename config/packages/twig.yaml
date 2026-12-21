@@ -1,0 +1,13 @@
+twig:
+    file_name_pattern: '*.twig'
+    default_path: '%kernel.project_dir%/templates'
+    # the templates are written for Twig's lenient mode (e.g. "view" is not defined on the logon page)
+    strict_variables: false
+    globals:
+        name: '%app.section.name%'
+        title: '%app.section.title%'
+        header: '%app.section.header%'
+        assignoremail: '%app.assignor.email%'
+        assignorrole: '%app.assignor.role%'
+        issueTracker: '%app.issue_tracker%'
+        banner: '%app.banner%'
