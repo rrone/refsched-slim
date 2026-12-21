@@ -1,31 +1,22 @@
 {% extends "layout.html.twig" %}
 
 {% block content %}
-    <div class="maincontent">
-        <table class="width98">
-            <tr>
-                <td>
-                    <div class="center">
-                        <h1>{{ header }}</h1>
-
+    <div class="rs-empty-state">
+        <section class="rs-card rs-card-accent">
+            <div class="rs-card-header center">
+                <h2 class="rs-section-title">{{ header }}</h2>
+                {% if events is not empty %}
+                    <div class="rs-event-list">
                         {% for event in events %}
-                            <h3>{{ event.name | raw }}, {{ event.location }}<br>
-                                {{ event.dates }}</h3>
+                            <div class="rs-event-item">{{ event.name | raw }}, {{ event.location }}<br>{{ event.dates }}</div>
                         {% endfor %}
                     </div>
-                    <hr>
-                </td>
-            </tr>
-            <tr>
-                <td>
-                    <div class="center no-content">
-                        {{ msg | raw }}
-                    </div>
-                    {{ content | raw }}
-
-                </td>
-            </tr>
-
-        </table>
+                {% endif %}
+            </div>
+            <div class="rs-card-body center no-content">
+                {{ msg | raw }}
+                {{ content | raw }}
+            </div>
+        </section>
     </div>
 {% endblock %}

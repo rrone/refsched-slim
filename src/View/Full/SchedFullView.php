@@ -306,17 +306,14 @@ class SchedFullView extends AbstractView
 
         if ($pos == 'top' and count($this->games)) {
             $url = $this->getBaseURL('fullXlsPath');
-            $html .= "<form action=$url>";
-            $html .= '    <div class="pull-right">';
-            $html .= "    <input type='submit' class=\"btn btn-primary btn-xs export right\" style=\"margin-right: 0; margin-top: 7px;\" value='Export to Excel'>";
+            $html .= "<form action=\"$url\" class=\"d-flex justify-content-end align-items-center flex-wrap\" style=\"gap: 0.75rem; margin-top: 0.5rem;\">";
             if ($this->user->admin) {
-                $html .= '    <label style="margin-right: 10px; vertical-align: center">Detailed Referee Report</label>';
-                $html .= '    <input class="checkbox pull-right" type="checkbox" id="certCheck" name="certCheck" style="margin-right:
-     0; 
-    margin-top: 10px; height: 18px; width: 18px;">';
+                $html .= '<label for="certCheck" class="d-inline-flex align-items-center mb-0" style="gap: 0.4rem; cursor: pointer; font-weight: 500;">';
+                $html .= '<input type="checkbox" id="certCheck" name="certCheck" style="height: 16px; width: 16px; margin: 0;">';
+                $html .= 'Detailed Referee Report';
+                $html .= '</label>';
             }
-            $html .= '    </div>';
-            $html .= "<div class='clear-fix'></div>";
+            $html .= '<input type="submit" class="btn btn-primary btn-xs export" style="margin: 0;" value="Export to Excel">';
             $html .= '</form>';
         }
 

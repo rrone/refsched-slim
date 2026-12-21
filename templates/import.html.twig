@@ -1,58 +1,36 @@
 {% extends "layout.html.twig" %}
 
 {% block content %}
-    <div class="col-xs-10 col-xs-offset-1" xmlns="http://www.w3.org/1999/html">
-        <div class="panel panel-default">
-            <div class="panel-heading center">
-                <h1>Schedule Import</h1>
+    <div class="rs-empty-state">
+        <section class="rs-card rs-card-accent">
+            <div class="rs-card-header center">
+                <h2 class="rs-section-title">Schedule Import</h2>
             </div>
+            <div class="rs-card-body">
+                <form action="{{ view.action | raw }}" method="post" enctype="multipart/form-data" name="form1" id="form1">
+                    {% if view.messageStyle is defined and view.messageStyle != null %}
+                        <div class="rs-status-message" style="{{ view.messageStyle }}">{{ view.message | raw }}</div>
+                    {% endif %}
 
-
-            <div class="col-xs-8 col-xs-offset-2">
-                <form action="{{ view.action | raw }}" method="post" enctype="multipart/form-data" name="form1"
-                      id="form1">
-                    <fieldset>
-                        <div class="form-group">
-                            <div class="col-xs-12">
-                                {% if (view.messageStyle != null) %}
-                                    <br/>
-                                    <p class="center" style={{ view.messageStyle }}> {{ view.message | raw }}</p>
-                                {% else %}
-                                    <br/>
-                                    <br/>
-                                {% endif %}
-                            </div>
+                    <div class="form-group row align-items-center">
+                        <label class="col-sm-5 col-form-label text-sm-right" for="uploadfile">Select a CSV file to upload:</label>
+                        <div class="col-sm-7">
+                            <input name="uploadfile" type="file" id="uploadfile" accept=".csv, text/csv" class="form-control-file" />
                         </div>
-                        <div class="form-group">
-                            <label class="col-xs-5 control-label text-right" for="uploadfile">Select a CSV file to
-                                upload:</label>
-                            <div class="col-xs-5">
-                                <input name="uploadfile" type="file" id="uploadfile" accept=".csv, text/csv" />
-                            </div>
-                            <div class="col-xs-12 col-xs-offset-4">
-                                <button id="test" name="Test" class="btn btn-xs btn-default">Test Upload</button>
-                                <button id="upload" name="Upload" class="btn btn-xs btn-primary">Upload File
-                                </button>
-                            </div>
-                        </div>
-                    </fieldset>
-                </form>
-                <!-- Button -->
-                <div class="panel panel-default no-border">
-                    <div class="form-group">
-                        <form class="form-horizontal user-update" method="post" action="{{ view.action | raw }}">
-                            <fieldset>
-                                <div class="col-xs-12">
-                                    <button id="btnDone" name="btnDone" class="btn btn-inverse right">Done</button>
-                                </div>
-                            </fieldset>
-                        </form>
                     </div>
+
+                    <div class="rs-form-actions rs-form-actions-center">
+                        <button id="test" name="Test" class="btn btn-secondary btn-sm">Test Upload</button>
+                        <button id="upload" name="Upload" class="btn btn-primary btn-sm">Upload File</button>
+                    </div>
+                </form>
+
+                <div class="rs-admin-footer">
+                    <form class="user-update" method="post" action="{{ view.action | raw }}">
+                        <button id="btnDone" name="btnDone" class="btn btn-secondary">Done</button>
+                    </form>
                 </div>
             </div>
-
-
-        </div>
+        </section>
     </div>
-
 {% endblock %}

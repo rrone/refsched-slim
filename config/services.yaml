@@ -2,7 +2,7 @@
 parameters:
     # Defaults for the environment variables below; override them in the local env file
     env(DEFAULT_URI): 'https://rsd.vhx.cloud:8443'
-    env(APP_VERSION): '2026.12.21.10'
+    env(APP_VERSION): '2026.12.21.20'
     env(APP_BANNER): ''
     env(SECTION_NAME): ''
     env(SECTION_TITLE): 'Referee Scheduler'

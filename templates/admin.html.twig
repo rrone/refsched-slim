@@ -1,29 +1,21 @@
 {% extends "layout.html.twig" %}
 
-{% block head %}
-    <style>
-        .form-group {
-            margin: 0;
-        }
-    </style>
-{% endblock %}
-
 {% block content %}
-    <div class="panel panel-default">
-        <div class="panel-heading panel-masthead center"><h1>Administrative Functions</h1></div>
+    <div class="rs-page-header" style="text-align: left;">
+        <h2>Administrative Functions</h2>
+        <h3>Manage assignor passwords, event assignments, schedules, and access logs.</h3>
+    </div>
 
-        <div class="panel panel-default">
-            <!-- Form Name -->
-            <div class="panel-heading"><h2>Update Assignor Password</h2></div>
-            <form class="form-horizontal user-update" method="post" action="{{ view.action | raw }}">
-                <fieldset>
-
-                    <!-- Select Basic -->
-                    <p></p>
-                    <div class="form-group">
-                        <label class="col-xs-4 control-label col-xs-offset-1" for="selectUser">Select
-                            Assignor</label>
-                        <div class="col-xs-6">
+    <div class="rs-admin-grid">
+        <section class="rs-card rs-card-accent">
+            <div class="rs-card-header">
+                <h2 class="rs-section-title">Update Assignor Password</h2>
+            </div>
+            <div class="rs-card-body">
+                <form class="user-update" method="post" action="{{ view.action | raw }}">
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-form-label" for="selectUser">Select Assignor</label>
+                        <div class="col-sm-8">
                             <select id="selectUser" name="selectUser" class="form-control">
                                 {% for user in view.users %}
                                     <option>{{ user }}</option>
@@ -32,165 +24,104 @@
                         </div>
                     </div>
 
-                    <!-- Password input-->
-                    <div class="form-group">
-                        <label class="col-xs-4 control-label col-xs-offset-1" for="passwordInput">Enter New
-                            Password</label>
-                        <div class="col-xs-6">
-                            <input id="passwordInput" name="passwordInput" type="text" placeholder=""
-                                   class="form-control input-md">
-                            <span class="help-block"></span>
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-form-label" for="passwordInput">Enter New Password</label>
+                        <div class="col-sm-8">
+                            <input id="passwordInput" name="passwordInput" type="text" placeholder="" class="form-control">
                         </div>
                     </div>
 
-                    <!-- Button -->
+                    {% if view.messageStyle is defined and view.messageStyle != null %}
+                        <div class="rs-status-message" style="{{ view.messageStyle }}">{{ view.message | raw }}</div>
+                    {% endif %}
+
+                    <div class="rs-form-actions">
+                        <button id="btnUpdate" name="btnUpdate" class="btn btn-primary btn-sm">Update</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <section class="rs-card rs-card-accent">
+            <div class="rs-card-header">
+                <h2 class="rs-section-title">Select Current Event Assignors</h2>
+            </div>
+            <div class="rs-card-body">
+                <form class="user-update" method="post" action="{{ view.action | raw }}">
                     <div class="form-group">
-                        <div class="col-xs-12 text-right">
-                            <button id="btnUpdate" name="btnUpdate" class="btn btn-primary btn-sm center">Update
-                            </button>
+                        <label class="col-form-label d-block mb-2">Select Assignors</label>
+                        <div class="rs-admin-checkbox-grid">
+                            {% for user in view.users %}
+                                <label>
+                                    <input type="checkbox" name="{{ user }}" value="user">
+                                    <span>{{ user | raw }}</span>
+                                </label>
+                            {% endfor %}
                         </div>
                     </div>
 
+                    <hr>
+
                     <div class="form-group">
-                        {% if (view.messageStyle != null) %}
-                            <p class="center" style={{ view.messageStyle }}> {{ view.message | raw }}</p>
-                        {% endif %}
+                        <label class="col-form-label d-block mb-2">Events to Assign</label>
+                        <div class="rs-admin-checkbox-grid">
+                            {% for event in view.events %}
+                                <label>
+                                    <input type="checkbox" name="{{ event }}" value="event">
+                                    <span>{{ event | raw }}</span>
+                                </label>
+                            {% endfor %}
+                        </div>
                     </div>
 
-                </fieldset>
-            </form>
-        </div>
-
-        <div class="panel panel-default">
-            <!-- Form Name -->
-            <div class="panel-heading"><h2>Select Current Event Assignors</h2></div>
-
-            <!-- Action -->
-            <div class="form-group">
-                <form class="form-horizontal user-update" method="post" action="{{ view.action | raw }}">
-                    <fieldset class="center">
-
-                        <!-- User -->
-                        <div class="form-group">
-                            <div class="col-xs-12 center">
-                                <label class="col-xs-4 control-label col-xs-offset-1">Select
-                                    Assignors</label>
-                                <div class="form-group col-xs-7 col-xs-offset-4 ">
-                                    {% for user in view.users %}
-                                        <div class="col-xs-12 checkbox rs-checkbox">
-                                            <label class="col-xs-12 control-label rs-control-label"
-                                                   for="{{ user }}"
-                                                   style="text-align: left;">
-                                                <input class=" col-xs-1" type="checkbox" name="{{ user }}"
-                                                       value="user"> {{ user | raw }}
-                                            </label>
-                                        </div>
-                                    {% endfor %}
-                                </div>
-                            </div>
-                        </div>
-
-                        <hr>
-
-                        <!-- Event Selection -->
-                        <div class="form-group">
-                            <div class="col-xs-12 center">
-                                <label class="col-xs-4 control-label col-xs-offset-1">Events to Assign</label>
-                                <div class="form-group col-xs-7 col-xs-offset-4 ">
-                                    {% for event in view.events %}
-                                        <div class="col-xs-12 checkbox rs-checkbox">
-                                            <label class="col-xs-12 control-label rs-control-label"
-                                                   for="{{ event }}"
-                                                   style="text-align: left;">
-                                                <input class=" col-xs-1" type="checkbox" name="{{ event }}"
-                                                       value="event"> {{ event | raw }}
-                                            </label>
-                                        </div>
-                                    {% endfor %}
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Button -->
-                        <div class="form-group">
-                            <div class="col-xs-12 text-right">
-                                <button id="btnResetAssignors" name="btnResetAssignors"
-                                        class="btn btn-danger btn-sm center" value="Action">Reset Assignors
-                                </button>
-                                <button id="btnUpdateAssignors" name="btnUpdateAssignors"
-                                        class="btn btn-primary btn-sm center" value="Action">Update Assignors
-                                </button>
-                            </div>
-                        </div>
-
-                    </fieldset>
+                    <div class="rs-form-actions">
+                        <button id="btnResetAssignors" name="btnResetAssignors" class="btn btn-danger btn-sm" value="Action">Reset Assignors</button>
+                        <button id="btnUpdateAssignors" name="btnUpdateAssignors" class="btn btn-primary btn-sm" value="Action">Update Assignors</button>
+                    </div>
                 </form>
             </div>
+        </section>
 
-        </div>
-
-        <div class="panel panel-default">
-            <!-- Form Name -->
-            <div class="panel-heading"><h2>Schedule Functions</h2></div>
-
-            <!-- Action -->
-            <div class="form-group">
-                <form class="form-horizontal user-update" method="post" action="{{ view.action | raw }}">
-                    <fieldset class="center">
-                        <button id="btnExport" name="btnExport" class="btn btn-primary btn-sm">Export Schedule
-                            Template
-                        </button>
-                        <button id="btnImport" name="btnImport" class="btn btn-primary btn-sm">Import Schedule
-                        </button>
-                    </fieldset>
+        <section class="rs-card rs-card-accent">
+            <div class="rs-card-header">
+                <h2 class="rs-section-title">Schedule Functions</h2>
+            </div>
+            <div class="rs-card-body">
+                <form class="user-update" method="post" action="{{ view.action | raw }}">
+                    <div class="rs-form-actions rs-form-actions-center">
+                        <button id="btnExport" name="btnExport" class="btn btn-primary btn-sm">Export Schedule Template</button>
+                        <button id="btnImport" name="btnImport" class="btn btn-primary btn-sm">Import Schedule</button>
+                    </div>
                 </form>
             </div>
+        </section>
 
-        </div>
-
-        <div class="panel panel-default">
-            <!-- Form Name -->
-            <div class="panel-heading"><h2>Log Functions</h2></div>
-
-            <!-- Action -->
-            <div class="form-group">
-                <form class="form-horizontal user-update" method="post" action="{{ view.action | raw }}">
-                    <fieldset style="margin-top: 10px;" class="center">
-                        <div class="col-xs-12 center">
-                            <label class="col-xs-2 control-label" for="logNote">Log Note</label>
-                            <div class="col-xs-7">
-                                <input style="width: 100%" id="logNote" name="logNote" type="text" placeholder=""
-                                       class="form-control input-md">
-                            </div>
-                            <div class="text-right" style="margin-top: -4px;">
-                                <button id="btnLogItem" name="btnLogItem" class="btn btn-primary btn-sm ">Add to Log
-                                </button>
-                            </div>
+        <section class="rs-card rs-card-accent">
+            <div class="rs-card-header">
+                <h2 class="rs-section-title">Log Functions</h2>
+            </div>
+            <div class="rs-card-body">
+                <form class="user-update" method="post" action="{{ view.action | raw }}">
+                    <div class="form-group row align-items-center">
+                        <label class="col-sm-2 col-form-label" for="logNote">Log Note</label>
+                        <div class="col-sm-7">
+                            <input id="logNote" name="logNote" type="text" placeholder="" class="form-control">
                         </div>
-                        <div class="col-xs-12 text-right">
-                            <button id="btnExportLog" name="btnExportLog" class="btn btn-primary btn-sm center">
-                                Export Access Log
-                            </button>
+                        <div class="col-sm-3 text-sm-right mt-2 mt-sm-0">
+                            <button id="btnLogItem" name="btnLogItem" class="btn btn-primary btn-sm">Add to Log</button>
                         </div>
-                    </fieldset>
+                    </div>
+                    <div class="rs-form-actions">
+                        <button id="btnExportLog" name="btnExportLog" class="btn btn-primary btn-sm">Export Access Log</button>
+                    </div>
                 </form>
             </div>
-        </div>
-
+        </section>
     </div>
 
-    <!-- Button -->
-    <div class="panel panel-default no-border">
-        <div class="form-group">
-            <form class="form-horizontal user-update" method="post" action="{{ view.action | raw }}">
-                <fieldset>
-                    <label class="col-xs-4 control-label" for="btnDone"></label>
-                    <div class="col-xs-8">
-                        <button id="btnDone" name="btnDone" class="btn btn-inverse right">Done</button>
-                    </div>
-                </fieldset>
-            </form>
-        </div>
+    <div class="rs-admin-footer">
+        <form class="user-update" method="post" action="{{ view.action | raw }}">
+            <button id="btnDone" name="btnDone" class="btn btn-secondary">Done</button>
+        </form>
     </div>
-
 {% endblock %}

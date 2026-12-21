@@ -1,30 +1,26 @@
 {% extends "layout.html.twig" %}
 
 {% block content %}
-    <table class="maincontent width98">
-        <tr>
-            <td class="contentarea center">
-
-                <div class="center">
-                    <h1>{{ header }}</h1>
-
-                    {% for event in events %}
-                        <h3>{{ event.name | raw }}, {{ event.location }}<br>
-                            {{ event.dates }}</h3>
-                    {% endfor %}
+    <div class="rs-logon-wrap">
+        <section class="rs-card rs-card-accent">
+            <div class="rs-card-header center">
+                <h2 class="rs-section-title">Sign In</h2>
+                {% if events is not empty %}
+                    <div class="rs-event-list">
+                        {% for event in events %}
+                            <div class="rs-event-item">{{ event.name | raw }}, {{ event.location }}<br>{{ event.dates }}</div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+            <div class="rs-card-body">
+                <div class="rs-logon-message">{{ message | raw }}</div>
+                <div class="rs-logon-content">
+                    {{ content | raw }}
                 </div>
-                <hr>
-            </td>
-        </tr>
-        <tr>
-            <td>
-                <p class="center"><span style="color: #FF0000">{{ message | raw }}</span></p>
-                {{ content | raw }}
-
-            </td>
-        </tr>
-
-    </table>
+            </div>
+        </section>
+    </div>
 {% endblock %}
 
 {% block script %}
@@ -38,6 +34,5 @@
 
             $("#user").load("{{ users }}?" + label);
         });
-
     </script>
 {% endblock %}

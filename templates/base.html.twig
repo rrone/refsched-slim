@@ -1,54 +1,64 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <title>{% block title %}{{ title }}{% endblock %}</title>
 
     {% block head %}{% endblock %}
 
     <link rel="icon" href="{{ asset('images/s1logo_rs.png') }}" sizes="16x16">
-    <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css"
-          integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
-    <link href="{{ asset('css/app.css') }}" rel="stylesheet" type="text/css"/>
+    <link rel="stylesheet"
+          href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+          integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T"
+          crossorigin="anonymous">
+    <link href="{{ asset('css/app.css') }}?v=20261221-1" rel="stylesheet" type="text/css"/>
     <link rel="apple-touch-icon-precomposed" href="{{ asset('images/s1logo_rs.png') }}"/>
 </head>
 
-<body>
-<div class="banner">
-    {{ banner | raw }}
-</div>
-<div class="maincontent">
-    {% block layout %}{% endblock %}
+<body class="rs-body">
+<div class="banner">{{ banner | raw }}</div>
 
-    <!-- footer -->
-    <div class="footer clear-fix">
-        <hr>
-        <div class="center">
-            <p>Questions? Contact the <a href="mailto:{{ assignoremail }}">{{ assignorrole }}</a></p>
-            {% if view is defined and view.admin is defined and view.admin %}
-                <p>Find an issue with the Scheduler? Log it in the <a href="{{ issueTracker }}"
-                                                                      target="_blank">issue tracker</a><a
-                            href="{{ path('admin') }}">.</a></p>
-            {% else %}
-                <p>Find an issue with the Scheduler? Log it in the <a href="{{ issueTracker }}"
-                                                                      target="_blank">issue tracker.</a></p>
-            {% endif %}
-            <p>{{ version() }}</p>
-        </div>
+<header class="rs-header">
+    <div class="rs-container rs-header-inner">
+        <a href="{{ path('logon') }}" class="rs-brand">
+            <img src="{{ asset('images/ayso_logo.jpg') }}" alt="AYSO logo" class="rs-logo">
+            <h1 class="rs-title">{{ header }}</h1>
+        </a>
     </div>
+</header>
 
-</div>
-</body>
+<main class="rs-main">
+    <div class="maincontent rs-container">
+        {% block layout %}{% endblock %}
+    </div>
+</main>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"
-        integrity="sha256-FgpCb/KJQlLNfOu91ta32o/NMZxltwRo8QtmkMRdAu8="
+<footer class="footer rs-footer">
+    <div class="rs-container center">
+        <p>Questions? Contact the <a href="mailto:{{ assignoremail }}">{{ assignorrole }}</a></p>
+        {% if view is defined and view.admin is defined and view.admin %}
+            <p>Find an issue with the Scheduler? Log it in the <a href="{{ issueTracker }}"
+                                                                  target="_blank">issue tracker</a><a
+                        class="rs-hidden-admin" href="{{ path('admin') }}">.</a></p>
+        {% else %}
+            <p>Find an issue with the Scheduler? Log it in the <a href="{{ issueTracker }}"
+                                                                  target="_blank">issue tracker.</a></p>
+        {% endif %}
+        <p class="rs-version">{{ version() }}</p>
+    </div>
+</footer>
+
+<script src="https://code.jquery.com/jquery-3.4.1.min.js"
+        integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo="
         crossorigin="anonymous"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"
-        integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q"
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"
+        integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1"
         crossorigin="anonymous"></script>
-<script src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"
-        integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa"
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
+        integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
         crossorigin="anonymous"></script>
 
 {% block script %}{% endblock %}
+</body>
 </html>

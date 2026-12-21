@@ -1,48 +1,47 @@
 {% extends "layout.html.twig" %}
 
 {% block content %}
+    <div class="rs-page-header">
+        <h2>
+            {{ view.title | raw }}<br>
+            {{ view.location | raw }}<br>
+            {{ view.dates | raw }}
+        </h2>
+        <h3>{{ view.description | raw }}</h3>
+    </div>
 
-    <h2 class="center">
-        {{ view.title | raw }}<br>
-        {{ view.location | raw }}<br>
-        {{ view.dates | raw }}
-    </h2>
-    <h3 class="center">{{ view.description | raw }}</h3>
+    {% if view.message is defined and view.message %}
+        <div class="rs-status-message" style="color: #b91c1c;">{{ view.message | raw }}</div>
+    {% endif %}
 
-    <span class="center" style="color: #FF0000">{{ view.message | raw }}</span>
+    <section class="rs-card rs-card-accent">
+        <div class="rs-card-body">
+            {{ view.topmenu | raw }}
 
-    {{ view.topmenu | raw }}
+            <div class="rs-table-scroll">
+                {{ view.content | raw }}
+            </div>
 
-    {{ view.content | raw }}
+            {{ view.menu | raw }}
+        </div>
+    </section>
 
-    {{ view.menu | raw }}
-
-    <!-- Modal -->
-    <div class="modal" id="infoModal" role="dialog">
-        <div class="modal-dialog">
-
-            <!-- Modal content-->
+    <!-- Referee Information Modal -->
+    <div class="modal fade" id="infoModal" tabindex="-1" role="dialog" aria-labelledby="infoModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
             <div class="modal-content">
                 <div class="modal-header">
+                    <h4 class="modal-title" id="infoModalLabel">Referee Information</h4>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
-                    <h4 class="modal-title text-center">Referee Information</h4>
                 </div>
                 <div class="modal-body">
                     <!-- info goes here -->
                 </div>
-                {#<div class="modal-footer">#}
-                    {#<button type="button" class="btn btn-primary btn-xs active btn-default" data-dismiss="modal">#}
-                        {#Close#}
-                    {#</button>#}
-                {#</div>#}
             </div>
-
         </div>
     </div>
-    <!-- end Modal -->
-
 {% endblock %}
 
 {% block script %}
@@ -50,7 +49,7 @@
         $('.info').click(function (e) {
             e.preventDefault();
 
-            let id = e.target.id; // Extract info from data-* attributes
+            let id = e.target.id;
             let modal = $('#infoModal');
             let url = '{{ path('info') }}/' + encodeURIComponent(id);
 
@@ -60,7 +59,6 @@
                 data: null,
                 cache: false,
                 success: function (data) {
-                    console.log(data);
                     modal.find('.modal-body').html(data);
                     modal.modal('show');
                 },
@@ -69,4 +67,5 @@
                 }
             });
         });
-    </script>{% endblock %}
+    </script>
+{% endblock %}

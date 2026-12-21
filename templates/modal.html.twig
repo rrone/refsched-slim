@@ -1,24 +1,18 @@
 {% extends "layout.html.twig" %}
 
 {% block content %}
-    <!-- Modal -->
-    <div class="col-xs-10 col-xs-offset-1" xmlns="http://www.w3.org/1999/html">
-        <div class="panel panel-default">
-            <div class="panel-heading center"><h1>Message Center</h1></div>
+    <div class="rs-empty-state">
+        <section class="rs-card rs-card-accent">
+            <div class="rs-card-header center">
+                <h2 class="rs-section-title">Message Center</h2>
+            </div>
+            <div class="rs-card-body center">
+                <p style="margin: 1rem 0 1.5rem;">{{ view.message | raw }}</p>
 
-            <p style="margin: 40px 20px;"> {{ view.message | raw }}</p>
-        </div>
-
-        <!-- Action -->
-        <div class="form-group">
-            <form class="form-horizontal user-update" method="post" action="{{ view.action | raw }}">
-                <fieldset>
-                    <div class="col-xs-11 col-xs-offset-5">
-                        <button id="btnOk" name="btnOk" class="btn btn-sm btn-primary">Ok</button>
-                    </div>
-                </fieldset>
-            </form>
-        </div>
+                <form class="user-update" method="post" action="{{ view.action | raw }}">
+                    <button id="btnOk" name="btnOk" class="btn btn-primary btn-sm">Ok</button>
+                </form>
+            </div>
+        </section>
     </div>
-
 {% endblock %}
