@@ -1,8 +1,16 @@
 doctrine:
     dbal:
-        url: '%env(DATABASE_URL)%'
+        driver: pdo_mysql
+        # The pieces of DATABASE_URL are used instead of the whole URL so its "serverVersion=8.4" does not
+        # take precedence: "8.4" sorts below "8.4.0", which DBAL reports as "MySQL < 8.4" (deprecated).
+        host: '%env(string:key:host:url:DATABASE_URL)%'
+        port: '%env(int:key:port:url:DATABASE_URL)%'
+        dbname: '%env(string:key:path:url:DATABASE_URL)%'
+        user: '%env(string:key:user:url:DATABASE_URL)%'
+        password: '%env(string:key:pass:url:DATABASE_URL)%'
+        charset: utf8mb4
+        server_version: '8.4.0'
         profiling_collect_backtrace: '%kernel.debug%'
-        use_savepoints: true
         # Emulated prepares keep the result types identical to the Slim/Eloquent version
         # and let the stored-procedure CALLs run on the shared connection.
         options:

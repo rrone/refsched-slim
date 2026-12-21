@@ -535,7 +535,6 @@ class SchedExportXl extends AbstractExporter
         if (!$result = curl_exec($ch)) {
             trigger_error(curl_error($ch));
         }
-        curl_close($ch);
 
         return $result;
     }

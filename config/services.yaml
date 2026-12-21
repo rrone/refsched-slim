@@ -1,12 +1,12 @@
 # This file is the entry point to configure your own services.
 parameters:
     # Defaults for the environment variables below; override them in the local env file
-    env(DEFAULT_URI): 'http://localhost'
-    env(APP_VERSION): '2026.12.21.00'
+    env(DEFAULT_URI): 'https://rsd.vhx.cloud:8443'
+    env(APP_VERSION): '2026.12.21.10'
     env(APP_BANNER): ''
-    env(SECTION_NAME): 'Section 1'
+    env(SECTION_NAME): ''
     env(SECTION_TITLE): 'Referee Scheduler'
-    env(SECTION_HEADER): 'Section 1 Event Schedule'
+    env(SECTION_HEADER): 'Event Referee Scheduler'
     env(ASSIGNOR_NAME): 'Jody Kinsey'
     env(ASSIGNOR_ROLE): 'Section 1 Referee Assignor'
     env(ASSIGNOR_EMAIL): 'jodykinsey23@gmail.com'

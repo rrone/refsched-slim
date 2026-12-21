@@ -54,7 +54,7 @@ class PagesTest extends WebTestCase
         self::assertResponseIsSuccessful();
         self::assertSelectorExists('form[name="form1"] select#event');
         self::assertSelectorExists('input[name="passwd"]');
-        self::assertSelectorTextContains('body', 'Section 1 Event Schedule');
+        self::assertSelectorTextContains('body', 'Event Referee Scheduler');
     }
 
     public function testLogonAliasRendersTheSamePage(): void

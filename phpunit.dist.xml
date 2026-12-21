@@ -17,6 +17,12 @@
         <server name="SHELL_VERBOSITY" value="-1" />
     </php>
 
+    <coverage>
+        <report>
+            <html outputDirectory="var/coverage"/>
+        </report>
+    </coverage>
+
     <testsuites>
         <testsuite name="Project Test Suite">
             <directory>tests</directory>

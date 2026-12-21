@@ -16,7 +16,7 @@ printf "\033c"
 cd "${dev}"
 
 #echo ">>> Running the test suite..."
-#php bin/phpunit --colors=never
+php bin/phpunit --display-all-issues --colors=never
 #echo
 
 echo ">>> Purge development items..."
