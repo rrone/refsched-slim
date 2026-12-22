@@ -1,18 +1,16 @@
 {% extends "layout.html.twig" %}
 
 {% block content %}
+    {% if events is not empty %}
+        <div class="rs-page-header">
+            {% for event in events %}
+                <div class="rs-event-item">{{ event.name | raw }}, {{ event.location }}<br>{{ event.dates }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
     <div class="rs-logon-wrap">
         <section class="rs-card rs-card-accent">
-            <div class="rs-card-header center">
-                <h2 class="rs-section-title">Sign In</h2>
-                {% if events is not empty %}
-                    <div class="rs-event-list">
-                        {% for event in events %}
-                            <div class="rs-event-item">{{ event.name | raw }}, {{ event.location }}<br>{{ event.dates }}</div>
-                        {% endfor %}
-                    </div>
-                {% endif %}
-            </div>
             <div class="rs-card-body">
                 <div class="rs-logon-message">{{ message | raw }}</div>
                 <div class="rs-logon-content">

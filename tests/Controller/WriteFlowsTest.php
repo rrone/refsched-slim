@@ -207,6 +207,14 @@ final class WriteFlowsTest extends WebTestCase
     public function testEditGameUpdatesMatchFields(): void
     {
         $event = $this->repo()->getEnabledEvents()[0];
+        if (!empty($event->archived)) {
+            $this->savedEvents[$event->projectKey] = $this->conn->fetchAssociative(
+                'SELECT archived FROM rs_events WHERE projectKey = ?',
+                [$event->projectKey],
+            );
+            $this->conn->update('rs_events', ['archived' => 0], ['projectKey' => $event->projectKey]);
+            $event = $this->repo()->getEvent($event->projectKey);
+        }
         $game = $this->conn->fetchAssociative(
             'SELECT id, game_number, date, time, field, division, pool, home, away FROM rs_games WHERE projectKey = ? LIMIT 1',
             [$event->projectKey],

@@ -10,9 +10,7 @@ use Symfony\Component\HttpFoundation\Response;
 class SchedFullView extends AbstractView
 {
     private string $description;
-    private $games;
-    private bool $show_medal_round;
-    private bool $show_medal_round_divisions;
+    private array $games;
 
     public function __construct()
     {
@@ -22,7 +20,7 @@ class SchedFullView extends AbstractView
         $this->games = [];
     }
 
-    public function handler(Request $request)
+    public function handler(Request $request): null
     {
         $this->user = $request->attributes->get('user');
         $this->event = $request->attributes->get('event');
@@ -47,7 +45,7 @@ class SchedFullView extends AbstractView
             'view' => array(
                 'admin' => $this->user->admin,
                 'content' => $this->renderView(),
-                'topmenu' => $this->menu('top'),
+                'topmenu' => $this->menu(),
                 'menu' => $this->menu,
                 'title' => $this->page_title,
                 'dates' => $this->dates,
@@ -84,13 +82,13 @@ class SchedFullView extends AbstractView
             $this->dates = $this->event->dates;
             $this->location = $this->event->location;
 
-            $this->show_medal_round = $this->sr->getMedalRound($projectKey);
-            $this->show_medal_round_divisions = $this->sr->getMedalRoundDivisions($projectKey);
+            $show_medal_round = $this->sr->getMedalRound($projectKey);
+            $show_medal_round_divisions = $this->sr->getMedalRoundDivisions($projectKey);
 
             if ($this->user->admin) {
                 $this->games = $this->sr->getGames($projectKey, '%', true, $this->sortOn);
             } else {
-                $this->games = $this->sr->getGames($projectKey, '%', $this->show_medal_round, $this->sortOn);
+                $this->games = $this->sr->getGames($projectKey, '%', $show_medal_round, $this->sortOn);
             }
 
             $refNames = [];
@@ -111,7 +109,7 @@ class SchedFullView extends AbstractView
 
                 $has4th = $this->sr->numberOfReferees($projectKey) > 3;
 
-                $html .= "<h3 class=\"center\">Green: Assignments covered (Boo-yah!) / Yellow: Open Slots / Red: Needs your attention / Grey: Not yours to cover<br><br>\n";
+                $html .= "<h3 class=\"center\">Green: Assignments covered (Boo-yah!) / Yellow: Open Slots / Red: Needs your attention / Gray: Not yours to cover<br><br>\n";
                 $html .= "Green shading change indicates different start times</h3>\n";
 
                 $html .= "<table class=\"sched-table\">\n";
@@ -137,7 +135,7 @@ class SchedFullView extends AbstractView
                 $test_time = null;
 
                 foreach ($this->games as $game) {
-                    if (!$this->justOpen || ($this->justOpen && (empty($game->cr) || empty($game->ar1) || empty($game->ar2) || ($has4th && empty($game->r4th))))) {
+                    if (!$this->justOpen || ((empty($game->cr) || empty($game->ar1) || empty($game->ar2) || ($has4th && empty($game->r4th))))) {
                         $date = date('D, d M', strtotime($game->date));
                         $time = date('H:i', strtotime($game->time));
 
@@ -145,13 +143,10 @@ class SchedFullView extends AbstractView
                             $test_time = $time;
                         } elseif (($test_time != $time && $game->assignor == $this->user->name) || ($test_time != $time && $this->user->admin && !empty($game->assignor))) {
                             $test_time = $time;
-                            switch ($rowColor) {
-                                case "colorGroup1":
-                                    $rowColor = "colorGroup2";
-                                    break;
-                                default:
-                                    $rowColor = "colorGroup1";
-                            }
+                            $rowColor = match ($rowColor) {
+                                "colorGroup1" => "colorGroup2",
+                                default => "colorGroup1",
+                            };
                         }
 
                         if ($game->assignor == $this->user->name) {
@@ -165,13 +160,10 @@ class SchedFullView extends AbstractView
                             }
                             //match covered
                             else {
-                                switch ($rowColor) {
-                                    case "colorGroup1":
-                                        $html .= "<tr class=\"center colorGroup1\">";
-                                        break;
-                                    default:
-                                        $html .= "<tr class=\"center colorGroup2\">";
-                                }
+                                $html .= match ($rowColor) {
+                                    "colorGroup1" => "<tr class=\"center colorGroup1\">",
+                                    default => "<tr class=\"center colorGroup2\">",
+                                };
                             }
                         } else {
                             $html .= "<tr class=\"center colorLtGray\">";
@@ -181,7 +173,7 @@ class SchedFullView extends AbstractView
                             if (empty($game->assignor)) {
                                 $html .= "<tr class=\"center colorUnassigned\">";
                                 //my open slots
-                            } elseif ($game->assignor == $this->user->name && empty($game->cr) && empty($game->ar1) && empty($game->ar2) && (!$has4th || $has4th && empty($game->r4th))) {
+                            } elseif ($game->assignor == $this->user->name && empty($game->cr) && empty($game->ar1) && empty($game->ar2) && (!$has4th || empty($game->r4th))) {
                                 $html .= "<tr class=\"center colorUnassigned\">";
                                 //assigned open slots
                             } elseif (empty($game->cr) || empty($game->ar1) || empty($game->ar2) || ($has4th && empty($game->r4th))) {
@@ -192,7 +184,7 @@ class SchedFullView extends AbstractView
                                 }
                             }
 
-                        if ($this->show_medal_round_divisions || !$game->medalRound || $this->user->admin) {
+                        if ($show_medal_round_divisions || !$game->medalRound || $this->user->admin) {
                             $html .= "<td>$game->game_number</td>";
                         } else {
                             $html .= "<td></td>";
@@ -204,7 +196,7 @@ class SchedFullView extends AbstractView
                         } else {
                             $html .= "<td>$time</td>";
                         }
-                        if ($this->show_medal_round_divisions || !$game->medalRound || $this->user->admin) {
+                        if ($show_medal_round_divisions || !$game->medalRound || $this->user->admin) {
                             if (empty($this->event->field_map)) {
                                 $html .= "<td>$game->field</td>";
                             } else {

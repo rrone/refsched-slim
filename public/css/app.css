@@ -80,7 +80,7 @@ h2 {
 
 h3 {
     font-size: 0.95rem;
-    line-height: 1.4;
+    line-height: 1.5;
 }
 
 hr {
@@ -250,7 +250,7 @@ hr {
     color: var(--rs-text-secondary);
 }
 
-/* Action Navigation Links (rendered as .h3-btn by views) */
+/* Action Navigation Links (rendered as h3-btn by views) */
 .h3-btn {
     margin: 0.75rem 0;
     padding: 0.5rem 0.9rem;
@@ -467,7 +467,7 @@ input.form-control {
 }
 
 .rs-event-item {
-    font-size: 0.875rem;
+    font-size: 1rem;
     font-weight: 500;
     color: var(--rs-text-secondary);
     margin: 0.3rem 0;
@@ -721,8 +721,14 @@ a.btn:hover {
     margin: 1rem 0;
 }
 
+.actions {
+    margin-top:1rem;
+    text-align: center;
+}
+
 .right {
     float: right;
+    margin-right: 1rem;
 }
 
 .left {

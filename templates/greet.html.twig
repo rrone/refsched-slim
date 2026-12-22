@@ -1,0 +1,42 @@
+{% extends "layout.html.twig" %}
+
+{% block content %}
+    <div class="rs-page-header">
+        <h2>
+            {{ view.title | raw }}<br>
+            {{ view.location | raw }}<br>
+            {{ view.dates | raw }}
+        </h2>
+        <h3>{{ view.description | raw }}</h3>
+    </div>
+
+    {% if view.status is not empty %}
+        <section class="rs-card rs-card-accent">
+            <div class="rs-card-header">
+                <h2 class="rs-section-title">Current Status</h2>
+            </div>
+            <div class="rs-card-body">
+                {{ view.status | raw }}
+            </div>
+        </section>
+    {% endif %}
+
+    {% if view.actions is not empty %}
+        <section class="rs-card rs-card-accent">
+            <div class="rs-card-header">
+                <h2 class="rs-section-title">Actions</h2>
+            </div>
+            <div class="rs-card-body">
+                {{ view.actions | raw }}
+            </div>
+        </section>
+    {% endif %}
+
+    {% if view.logOffUrl is not empty %}
+        <div class="rs-admin-footer">
+            <form method="get" action="{{ view.logOffUrl }}">
+                <button type="submit" class="btn btn-primary">Log Off</button>
+            </form>
+        </div>
+    {% endif %}
+{% endblock %}

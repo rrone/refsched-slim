@@ -18,3 +18,4 @@
 *.zip
 *.bak
 .DS_Store
+.phpunit.cache/code-coverage

@@ -136,7 +136,7 @@ EOD;
 					<td><input class="form-control" type="password" name="passwd"></td>
 				</tr>
 			</table>
-			<p>
+			<p class="mt-3 mb-0">
             <input type="submit" class="btn btn-primary btn-xs active" name="Submit" value="Logon">      
 			</p>
         </div>
